@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow UI - Управление задачами</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h1>TaskFlow UI</h1>
+            </div>
+            <p class="subtitle">Панель управления задачами</p>
+        </header>
+
+        <main>
+            <!-- Форма добавления задачи -->
+            <section class="task-form-section">
+                <form id="task-form" novalidate>
+                    <div class="input-wrapper">
+                        <input type="text" id="task-input" placeholder="Что нужно сделать?" autocomplete="off" maxlength="120">
+                        <span id="char-counter" class="char-counter">0/100</span>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Добавить</span>
+                        <span class="btn-icon">+</span>
+                    </button>
+                </form>
+                <div id="error-message" class="error-toast hide">
+                    <span class="error-icon">⚠️</span>
+                    <span id="error-text">Текст ошибки</span>
+                </div>
+            </section>
+
+            <!-- Фильтры и статистика -->
+            <section class="control-panel">
+                <div class="stats">
+                    <span>Всего: <strong id="total-count">0</strong></span>
+                    <span>Выполнено: <strong id="completed-count">0</strong></span>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="active">Активные</button>
+                    <button class="filter-btn" data-filter="completed">Выполненные</button>
+                </div>
+            </section>
+
+            <!-- Список задач -->
+            <section class="tasks-section">
+                <ul id="tasks-list" class="tasks-list">
+                    <!-- Задачи будут загружаться динамически из JS -->
+                    <li class="loading-placeholder">Загрузка задач...</li>
+                </ul>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 TaskFlow. Разработано для практической работы по QA.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
